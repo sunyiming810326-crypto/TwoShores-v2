@@ -1,0 +1,29 @@
+name: Build IPA
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Extract project
+        run: unzip -o TwoShores-GitHub.zip
+
+      - name: Build IPA
+        run: python3 ZhuYin/Tools/build_ipa.py
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/TwoShores.ipa
+          archive: false
+          if-no-files-found: error
